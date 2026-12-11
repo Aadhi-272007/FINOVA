@@ -110,7 +110,7 @@ function ChartTabs({ tab, setTab }) {
   return (
     <div className="flex gap-1 rounded-lg bg-muted/40 p-1">
       {tabs.map((t) => (
-        <button key={t.k} onClick={() => setChartTab(t.k)} className={`px-3 py-1 text-xs rounded-md font-medium transition-colors ${tab === t.k ? "bg-primary text-primary-foreground" : "text-muted-foreground hover:text-foreground"}`}>{t.l}</button>
+       <button key={t.k} onClick={() => setTab(t.k)} className={`px-3 py-1 text-xs rounded-md font-medium transition-colors ${tab === t.k ? "bg-primary text-primary-foreground" : "text-muted-foreground hover:text-foreground"}`}>{t.l}</button>
       ))}
     </div>
   );
