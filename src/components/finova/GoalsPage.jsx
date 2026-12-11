@@ -48,7 +48,7 @@ export function GoalsPage() {
           {gls.map((g) => {
             const p = g.target_amount_cents > 0 ? g.current_amount_cents / g.target_amount_cents : 0;
             const remaining = g.target_amount_cents - g.current_amount_cents;
-            const completed = g.status === "completed" || p >= 1;
+            const completed = g.status === "completed" || (g.target_amount_cents > 0 && p >= 1);
             return (
               <Panel key={g.id}>
                 <div className="flex items-start justify-between">
@@ -65,7 +65,7 @@ export function GoalsPage() {
                 <div className="h-2.5 rounded-full bg-muted/60 overflow-hidden">
                   <div className="h-full rounded-full bg-primary" style={{ width: `${Math.min(p, 1) * 100}%` }} />
                 </div>
-                <p className="text-xs text-muted-foreground mt-1.5">{remaining > 0 ? `${formatCurrency(remaining)} to go` : "Target reached"}</p>
+                <p className="text-xs text-muted-foreground mt-1.5">{g.target_amount_cents <= 0 ? "Target not set" : remaining > 0 ? `${formatCurrency(remaining)} to go` : "Target reached"}</p>
                 {g.notes && <p className="text-xs text-muted-foreground mt-2 italic">“{g.notes}”</p>}
                 <div className="flex flex-wrap gap-1.5 mt-4 pt-3 border-t border-border/60">
                   {!completed && <Button size="sm" variant="default" className="glow-emerald" onClick={() => setContributing(g)}><Plus className="h-3.5 w-3.5 mr-1" />Contribute</Button>}

@@ -289,7 +289,7 @@ export const contributeToGoal = createServerFn({ method: "POST" })
     const ref = genRef();
     const txDate = data.date || new Date().toISOString();
     const newBalance = account.balance_cents - amount_cents;
-    const description = `Goal: ${goal.name}`;
+    const description = `Contribution to ${goal.name}`;
 
     const tx = insertTransaction(db, {
       description, amount_cents: -amount_cents, category: "Goals",

@@ -118,8 +118,10 @@ export function GoalsProgress({ goals, onContribute }) {
   return (
     <div className="space-y-4">
       {goals.map((g) => {
-        const p = g.target_cents > 0 ? g.saved_cents / g.target_cents : 0;
-        const remaining = g.target_cents - g.saved_cents;
+        const target = Number(g.target_amount_cents) || 0;
+        const saved = Number(g.current_amount_cents) || 0;
+        const p = target > 0 ? saved / target : 0;
+        const remaining = target - saved;
         return (
           <div key={g.id} className="rounded-xl border border-border/60 bg-background/40 p-3">
             <div className="flex items-center justify-between">
@@ -130,11 +132,11 @@ export function GoalsProgress({ goals, onContribute }) {
               <div className="h-full rounded-full bg-primary" style={{ width: `${Math.min(p, 1) * 100}%` }} />
             </div>
             <div className="flex items-center justify-between text-xs text-muted-foreground mt-2">
-              <span>{formatCurrency(g.saved_cents)} of {formatCurrency(g.target_cents)}</span>
+              <span>{formatCurrency(saved)} of {formatCurrency(target)}</span>
               <span>by {formatDate(g.target_date, { day: "numeric", month: "short", year: "numeric" })}</span>
             </div>
             <div className="flex items-center justify-between mt-2">
-              <span className="text-xs text-muted-foreground">{remaining > 0 ? `${formatCurrency(remaining)} to go` : "Target reached"}</span>
+              <span className="text-xs text-muted-foreground">{target <= 0 ? "Target not set" : remaining > 0 ? `${formatCurrency(remaining)} to go` : "Target reached"}</span>
               <Button size="sm" variant="outline" onClick={() => onContribute?.(g)}>Contribute</Button>
             </div>
           </div>
